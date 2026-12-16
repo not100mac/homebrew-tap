@@ -1,6 +1,6 @@
 cask "not100" do
-  version "1.1.2"
-  sha256 "90c7fefe6c6e02a130da6b967e15932ea45e854f162b55abc50b272f3bc661ac"
+  version "1.2.0"
+  sha256 "5ebf4755672e9a95c068d6ab1f34792cde0437d95040bc1d5a306bf079bfbdf3"
 
   url "https://github.com/not100mac/Not100/releases/download/v#{version}/Not100-#{version}.dmg",
       verified: "github.com/not100mac/Not100/"
