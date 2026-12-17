@@ -20,10 +20,12 @@ cask "not100" do
 
   zap trash: [
     "~/.battery",
+    "~/Library/Application Support/app.not100.mac",
     "~/Library/LaunchAgents/battery.plist",
     "~/Library/LaunchAgents/com.battery.dischargetracker.plist",
     "~/Library/LaunchAgents/com.battery.health.plist",
     "~/Library/LaunchAgents/com.battery.logger.plist",
+    "~/Library/LaunchAgents/com.battery.lowsleep.plist",
     "~/Library/LaunchAgents/com.battery.monthlyreport.plist",
     "~/Library/LaunchAgents/com.battery.tempguard.plist",
     "~/Library/LaunchAgents/com.battery.watchdog.plist",
@@ -31,13 +33,15 @@ cask "not100" do
   ]
 
   caveats <<~EOS
-    Not100 v#{version} is currently ad-hoc signed. If macOS shows an unidentified
-    developer prompt on first open, clear quarantine once:
+    Not100 v#{version} is currently ad-hoc signed. To skip the macOS Gatekeeper prompt,
+    install with:
+      brew install --cask --no-quarantine not100mac/tap/not100
+    Or clear quarantine manually after install:
       xattr -r -d com.apple.quarantine /Applications/Not100.app
 
-    To enable AppleSMC charge control, run the one-time helper setup inside
-    Not100 → Settings → Run Setup in Terminal (or run install.sh from the repo).
-    To completely remove Not100 and re-enable normal charging:
+    To enable AppleSMC charge control, open Not100 → Settings → Install Helper
+    (or run install.sh from https://github.com/not100mac/Not100).
+    To completely remove Not100, its helper binaries, sudoers rules, and re-enable normal charging:
       curl -fsSL https://raw.githubusercontent.com/not100mac/Not100/main/uninstall.sh | bash
   EOS
 end
